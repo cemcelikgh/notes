@@ -1,25 +1,21 @@
 'use client';
 
-import { ChangeEvent } from "react";
-import { useAppDispatch, useAppSelector } from "@/lib/hooks";
 import { selectSearchValue, setSearch }
-  from "../lib/features/searchSlice";
+ from "../lib/features/searchSlice";
+import { useAppDispatch, useAppSelector } from "@/lib/hooks";
 
 function Search() {
 
-  const dispatch = useAppDispatch();
   const searchValue = useAppSelector(selectSearchValue);
-
-  const handleInput = (e: ChangeEvent<HTMLInputElement>) => {
-    dispatch(setSearch(e.target.value));
-  };
+  const dispatch = useAppDispatch();
 
   return (
-    <input id='search-text-input'
+    <input
+      id='search-text-input'
       type="text"
-      placeholder="Search"
       value={searchValue}
-      onChange={handleInput}
+      onChange={e => { dispatch(setSearch(e.target.value)) }}
+      placeholder="Search"
     />
   );
 

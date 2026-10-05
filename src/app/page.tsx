@@ -1,5 +1,5 @@
+import Notes from "../components/notes/Notes";
 import NoteInput from "../components/NoteInput";
-import Notes from "../components/Notes";
 import Search from "../components/Search";
 import StoreProvider from "./StoreProvider";
 

@@ -17,4 +17,5 @@ export const notesSlice = createSlice({
 
 export const { addNote, removeNote, addAllNotes } = notesSlice.actions;
 export const selectNotes = (state: RootState) => state.notes;
+
 export default notesSlice.reducer;

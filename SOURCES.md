@@ -1,7 +1,6 @@
 next
 <br>react
 <br>react-dom
-<br>react-scripts
 <br>May 2026
 <br><https://nextjs.org/docs/app/getting-started/installation>
 
@@ -16,6 +15,11 @@ typescript
 <br>@types/react-dom
 <br>May 2026
 <br><https://www.typescriptlang.org/download/>
+
+eslint
+<br>eslint-config-next
+<br>May 2026
+<br><https://eslint.org/docs/latest/use/getting-started>
 
 <br>SVGs
 <br>May 2026

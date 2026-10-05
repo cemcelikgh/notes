@@ -1,18 +1,18 @@
 'use client';
 
-import { useState } from 'react';
-import { useAppDispatch } from '@/lib/hooks';
 import { addNote } from '../lib/features/notesSlice';
 import { nanoid } from '@reduxjs/toolkit';
+import { useAppDispatch } from '@/lib/hooks';
+import { useState } from 'react';
 
 const colArr = ['red', 'purple', 'yellow', 'blue', 'green'];
 
 function NoteInput() {
 
-  const dispatch = useAppDispatch();
   const [newNote, setNewNote] = useState('');
   const [color, setColor] = useState('red');
   const [selectedButton, setSelectedButton] = useState(0);
+  const dispatch = useAppDispatch();
 
   const handleAddNote = () => {
     if(newNote.trim()) {
@@ -37,23 +37,27 @@ function NoteInput() {
 
   return (
     <section id='note-input'>
-      <textarea id='note-text-input'
+      <textarea
+        id='note-text-input'
         value={newNote}
-        onChange={(e) => {
-          setNewNote(e.target.value);
-        }}
+        onChange={e => { setNewNote(e.target.value) }}
         placeholder="Enter your note here..."
       />
       <div id='note-buttons'>
         <div id='color-buttons'>
-          {colArr.map((color, index) => <button key={index}
-            className={`color-button ${selectedButton === index ? 'selected' : ''}`}
-            onClick={() => {handleSelectColor(color, index)}}
+          {colArr.map((color, index) =>
+          <button
+            className={`color-button${selectedButton === index ? ' selected' : ''}`}
+            onClick={() => { handleSelectColor(color, index) }}
+            key={index}
           />)}
         </div>
-        <button id='add-button'
+        <button
+          id='add-button'
           onClick={handleAddNote}
-        >ADD</button>
+        >
+          ADD
+        </button>
       </div>
     </section>
   );

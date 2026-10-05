@@ -11,4 +11,5 @@ export const searchSlice = createSlice({
 
 export const { setSearch } = searchSlice.actions;
 export const selectSearchValue = (state: RootState) => state.search;
+
 export default searchSlice.reducer;
